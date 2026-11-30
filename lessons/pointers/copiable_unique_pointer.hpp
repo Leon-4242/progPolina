@@ -30,6 +30,10 @@ class copiable_unique_pointer
 			data = nullptr;
 		}
 	}
+/*copiable_unique_pointer (const copiable_unique_pointer<T> & other)
+	: data ((other.data != nullptr) ? new T (*other.data) : nullptr)
+{
+}*/
 
 	copiable_unique_pointer<T> & operator= (const copiable_unique_pointer<T> & other)
 	{
