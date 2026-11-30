@@ -16,11 +16,20 @@ class unique_pointer
 
 	~unique_pointer ()
 	{
-		delete data;
+		if (data)
+		{
+			delete data;
+		}
 	}
 
 	unique_pointer (const unique_pointer<T> & other) = delete;
     unique_pointer<T> & operator=  (const unique_pointer<T> & other) = delete;
+
+	unique_pointer (unique_pointer && other):
+		data(other.data)
+	{
+		other.data = nullptr;
+	}
 
 	T & operator* ()
 	{
