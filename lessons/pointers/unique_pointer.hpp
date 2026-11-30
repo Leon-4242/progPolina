@@ -20,7 +20,7 @@ class unique_pointer
 	}
 
 	unique_pointer (const unique_pointer<T> & other) = delete;
-    unique_pointer<T> & (const unique_pointer<T> & other) = delete;
+    unique_pointer<T> & operator=  (const unique_pointer<T> & other) = delete;
 
 	T & operator* ()
 	{
