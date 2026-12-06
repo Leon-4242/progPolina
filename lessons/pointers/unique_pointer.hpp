@@ -30,6 +30,17 @@ class unique_pointer
 		other.data = nullptr;
 	}
 
+	unique_pointer<T> &operator= (unique_pointer &&other)
+  	{
+    	if (this != &other)
+     	 {
+       	 	delete data;
+        	data = other.data;
+        	other.data = nullptr;
+      	}
+    	return *this;
+  	}
+
 	T & operator* ()
 	{
 		return *data;
