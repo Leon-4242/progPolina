@@ -1,7 +1,6 @@
 #ifndef UNIQUE_POINTER_H
 #define UNIQUE_POINTER_H
 
-#include <cstddef>
 
 template <typename T>
 class unique_pointer
@@ -22,8 +21,8 @@ class unique_pointer
 		}
 	}
 
-	unique_pointer (const unique_pointer<T> & other) = delete;
-    unique_pointer<T> & operator=  (const unique_pointer<T> & other) = delete;
+	unique_pointer (const unique_pointer & other) = delete;
+    unique_pointer<T> & operator=  (const unique_pointer & other) = delete;
 
 	unique_pointer (unique_pointer && other):
 		data(other.data)
