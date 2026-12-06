@@ -1,8 +1,6 @@
 #ifndef COPIABLE_UNIQUE_POINTER_H
 #define COPIABLE_UNIQUE_POINTER_H
 
-#include <cstddef>
-
 template <typename T>
 class copiable_unique_pointer
 {
@@ -16,10 +14,13 @@ class copiable_unique_pointer
 
 	~copiable_unique_pointer ()
 	{
-		delete data;
+		if(data)
+		{
+			delete data;
+		}
 	}
 
-	copiable_unique_pointer (const copiable_unique_pointer<T> & other)
+	copiable_unique_pointer (const copiable_unique_pointer & other)
 	{
 		if (other.data != nullptr)
 		{
@@ -37,7 +38,7 @@ class copiable_unique_pointer
 {
 }*/
 
-	copiable_unique_pointer<T> & operator= (const copiable_unique_pointer<T> & other)
+	copiable_unique_pointer<T> & operator= (const copiable_unique_pointer & other)
 	{
 		if (this != &other)
 		{
