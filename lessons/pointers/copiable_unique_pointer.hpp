@@ -53,6 +53,20 @@ class copiable_unique_pointer
    	 other.data = nullptr;
  	 }
 
+	copiable_unique_pointer<T> &operator= (copiable_unique_pointer &&other)
+  {
+    if (this != &other)
+      {
+        if (data)
+          {
+            delete data;
+          }
+        data = other.data;
+        other.data = nullptr;
+      }
+    return *this;
+  }
+
 	T & operator* ()
 	{
 		return *data;
