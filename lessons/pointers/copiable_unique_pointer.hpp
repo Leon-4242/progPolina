@@ -20,23 +20,11 @@ class copiable_unique_pointer
 		}
 	}
 
-	copiable_unique_pointer (const copiable_unique_pointer & other)
+	
+	copiable_unique_pointer (const copiable_unique_pointer & other):
+	 data ((other.data != nullptr) ? new T (*other.data) : nullptr)
 	{
-		if (other.data != nullptr)
-		{
-			data = new T (*other.data);
-		}
-		else
-		{
-			data = nullptr;
-		}
-
-		//data = other.data ? new T (*other.data) : nullptr;
 	}
-/*copiable_unique_pointer (const copiable_unique_pointer<T> & other)
-	: data ((other.data != nullptr) ? new T (*other.data) : nullptr)
-{
-}*/
 
 	copiable_unique_pointer<T> & operator= (const copiable_unique_pointer & other)
 	{
@@ -58,6 +46,12 @@ class copiable_unique_pointer
 		}
 		return *this;
 	}
+
+	copiable_unique_pointer (copiable_unique_pointer &&other)
+    	: data (other.data)
+ 	 {
+   	 other.data = nullptr;
+ 	 }
 
 	T & operator* ()
 	{
