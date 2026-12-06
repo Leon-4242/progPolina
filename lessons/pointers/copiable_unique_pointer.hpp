@@ -47,8 +47,8 @@ class copiable_unique_pointer
 		return *this;
 	}
 
-	copiable_unique_pointer (copiable_unique_pointer &&other)
-    	: data (other.data)
+	copiable_unique_pointer (copiable_unique_pointer &&other):
+    	 data (other.data)
  	 {
    	 other.data = nullptr;
  	 }
