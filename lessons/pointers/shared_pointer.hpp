@@ -40,7 +40,7 @@ public:
       }
   }
 
-  shared_pointer &operator= (const shared_pointer &other)
+  shared_pointer<T> &operator= (const shared_pointer &other)
   {
     if (this != &other)
       {
@@ -59,7 +59,7 @@ public:
     return *this;
   }
 
-  shared_pointer &operator= (shared_pointer &&other)
+  shared_pointer<T> &operator= (shared_pointer &&other)
   {
     if (this != &other)
       {
