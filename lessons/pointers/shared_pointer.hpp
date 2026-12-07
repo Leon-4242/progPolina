@@ -2,17 +2,33 @@
 #define SHARED_POINTER_H
 
 #include <cstddef>
+// T * a;
+// a = new T (1);
 
+// T * a;
+// a = new T;
+// *a = 1;
 template <typename T>
 class shared_pointer
 {
 public:
   shared_pointer (T *ptr):
     data (ptr),
-    count (ptr ? new std::size_t (1) : nullptr)
+    count (ptr ? new std::size_t (1): nullptr)
   {
   }
 
+/*
+  shared_pointer (T *ptr):
+    data (ptr),
+    count (ptr ? new std::size_t : nullptr)
+  {
+    if (ptr)
+    {
+      *count = 1;
+    }
+  }
+*/
   shared_pointer (const shared_pointer &other):
   	data (other.data),
     count (other.count)
