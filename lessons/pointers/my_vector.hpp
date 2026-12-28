@@ -204,7 +204,26 @@ public:
 
   my_vector<T> cut_subvector (size_t start, size_t end)
   {
-   
+    my_vector<T> result;
+
+    if (start >= end || start >= curr_size)
+    {
+        return result;
+    }
+
+    if (end > curr_size)
+    {
+        end = curr_size;
+    }
+
+    for (size_t i = start; i < end; ++i)
+    {
+        result.push_back (std::move (data[i]));
+    }
+
+    erase (start, end);
+
+    return result;
   }
 
 private:
