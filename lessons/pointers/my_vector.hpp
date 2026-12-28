@@ -14,6 +14,15 @@ public:
       curr_capacity (0)
   {
   }
+  ~my_vector ()
+  {
+    if(data)
+    {
+      delete[] data;
+    }
+  }
+  my_vector (const my_vector &val) = delete;
+  my_vector<T> &operator= (const my_vector &val) = delete;
 
   my_vector (my_vector<T> &&val)
     : data (val.data),
@@ -23,14 +32,6 @@ public:
     val.data = nullptr;
     val.curr_size = 0;
     val.curr_capacity = 0;
-  }
-
-  ~my_vector ()
-  {
-    if(data)
-    {
-      delete[] data;
-    }
   }
 
   my_vector<T> &operator= (my_vector<T> &&val)
