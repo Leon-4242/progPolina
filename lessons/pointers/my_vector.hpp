@@ -51,7 +51,7 @@ public:
     return *this;
   }
 
-  size_t size () const
+  std::size_t size () const
   {
     return curr_size;
   }
@@ -61,12 +61,12 @@ public:
     return curr_size == 0;
   }
 
-  const T &operator[] (size_t it) const
+  const T &operator[] (std::size_t it) const
   {
     return data[it];
   }
 
-  T &operator[] (size_t it)
+  T &operator[] (std::size_t it)
   {
     return data[it];
   }
@@ -75,10 +75,10 @@ public:
   {
     if (curr_size == curr_capacity)
       {
-        size_t new_capacity = curr_capacity + 1;
+        std::size_t new_capacity = curr_capacity + 1;
         T *new_data = new T[new_capacity]; 
 
-        for (size_t i = 0; i < curr_size; ++i) 
+        for (std::size_t i = 0; i < curr_size; ++i) 
           {
             new_data[i] = std::move (data[i]); 
           }
@@ -92,7 +92,7 @@ public:
     ++curr_size;
   }
 
-  void insert_at (my_vector<T> &&rhs, size_t pos)
+  void insert_at (my_vector<T> &&rhs, std::size_t pos)
   {
     if (this == &rhs || rhs.empty ()) 
       {
@@ -103,11 +103,11 @@ public:
         pos = curr_size;
       }
 
-    size_t new_size = curr_size + rhs.curr_size; 
+    std::size_t new_size = curr_size + rhs.curr_size; 
     if (new_size > curr_capacity) 
       {
         T *new_data = new T[new_size]; 
-        for (size_t i = 0; i < curr_size; ++i) 
+        for (std::size_t i = 0; i < curr_size; ++i) 
           {
             new_data[i] = std::move (data[i]);
           }
@@ -116,12 +116,12 @@ public:
         curr_capacity = new_size; 
       }
 
-    for (size_t i = curr_size; i > pos; --i)
+    for (std::size_t i = curr_size; i > pos; --i)
       {
         data[i - 1 + rhs.curr_size] = std::move (data[i - 1]);
       }
 
-    for (size_t i = 0; i < rhs.curr_size; ++i)
+    for (std::size_t i = 0; i < rhs.curr_size; ++i)
       {
         data[pos + i] = std::move (rhs.data[i]);
       }
@@ -145,7 +145,7 @@ public:
     insert_at (std::move (rhs), curr_size);
   }
 
-  void erase (size_t start, size_t end)
+  void erase (std::size_t start, std::size_t end)
   {
     if (start >= end || start >= curr_size)
       {
@@ -156,9 +156,9 @@ public:
         end = curr_size;
       }
 
-    size_t number_to_erase = end - start; 
+    std::size_t number_to_erase = end - start; 
 
-    for (size_t i = end; i < curr_size; ++i)
+    for (std::size_t i = end; i < curr_size; ++i)
       {
         data[i - number_to_erase] = std::move (data[i]);
       }
@@ -167,7 +167,7 @@ public:
 
     T *new_data = new T[curr_size];
 
-    for (size_t i = 0; i < curr_size; ++i)
+    for (std::size_t i = 0; i < curr_size; ++i)
     {
       new_data[i] = std::move (data[i]);
     }
@@ -178,9 +178,9 @@ public:
     curr_capacity = curr_size;
   } 
 
-  size_t find (const T &val) const
+  std::size_t find (const T &val) const
   {
-    for (size_t i = 0; i < curr_size; ++i)
+    for (std::size_t i = 0; i < curr_size; ++i)
       {
         if (data[i] == val) 
           {
@@ -190,9 +190,9 @@ public:
     return curr_size; // что-то другое 
   }
 
-  size_t rfind (const T &val) const
+  std::size_t rfind (const T &val) const
   {
-    for (size_t i = curr_size; i > 0; --i)
+    for (std::size_t i = curr_size; i > 0; --i)
       {
         if (data[i - 1] == val) 
           {
@@ -202,7 +202,7 @@ public:
     return curr_size; // что-то другое
   }
 
-  my_vector<T> cut_subvector (size_t start, size_t end)
+  my_vector<T> cut_subvector (std::size_t start, std::size_t end)
   {
     my_vector<T> result;
 
@@ -216,7 +216,7 @@ public:
         end = curr_size;
     }
 
-    for (size_t i = start; i < end; ++i)
+    for (std::size_t i = start; i < end; ++i)
     {
         result.push_back (std::move (data[i]));
     }
@@ -228,8 +228,8 @@ public:
 
 private:
   T *data; 
-  size_t curr_size;
-  size_t curr_capacity;
+  std::size_t curr_size;
+  std::size_t curr_capacity;
 };
 
 #endif // MY_VECTOR_H
