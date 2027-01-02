@@ -16,10 +16,7 @@ public:
   }
   ~my_vector ()
   {
-    if(data)
-    {
       delete[] data;
-    }
   }
   my_vector (const my_vector &val) = delete;
   my_vector<T> &operator= (const my_vector &val) = delete;
@@ -187,7 +184,7 @@ public:
             return i; 
           }
       }
-    return curr_size; // что-то другое 
+    return curr_size; 
   }
 
   std::size_t rfind (const T &val) const
@@ -199,7 +196,7 @@ public:
             return i - 1;
           }
       }
-    return curr_size; // что-то другое
+    return curr_size;
   }
 
   my_vector<T> cut_subvector (std::size_t start, std::size_t end)
